@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.turbo
+.env
+.env.local
+coverage
+*.log
+apps/web/data/designs/*.json
+apps/web/data/orders/*.json
+apps/web/public/uploads/*
+!.gitkeep
