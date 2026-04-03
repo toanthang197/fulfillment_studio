@@ -1,29 +1,10 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
-import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
+import { createDesign } from "@/lib/server/designs";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   const payload = await request.json();
-  const id = randomUUID();
-  const directory = join(process.cwd(), "data", "designs");
-  const file = join(directory, `${id}.json`);
-
-  await mkdir(directory, { recursive: true });
-  await writeFile(
-    file,
-    JSON.stringify(
-      {
-        id,
-        createdAt: new Date().toISOString(),
-        ...payload
-      },
-      null,
-      2
-    )
-  );
-
-  return NextResponse.json({ id, file });
+  const result = await createDesign(payload);
+  return NextResponse.json({ id: result.id, file: result.file, design: result.record });
 }

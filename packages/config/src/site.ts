@@ -7,7 +7,8 @@ export const siteConfig = {
   nav: [
     { label: "Services", href: "/services" },
     { label: "Products", href: "/products" },
-    { label: "Designer", href: "/designer" }
+    { label: "Designer", href: "/designer" },
+    { label: "Track Order", href: "/track-order" }
   ],
   contact: {
     email: "hello@example.com",
